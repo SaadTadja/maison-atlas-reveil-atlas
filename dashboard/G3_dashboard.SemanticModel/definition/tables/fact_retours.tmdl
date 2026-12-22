@@ -1,0 +1,59 @@
+table fact_retours
+	lineageTag: 2d428ec9-c540-496f-9d5b-0a9a764471ca
+
+	column retour_id
+		dataType: int64
+		isHidden
+		lineageTag: 81975e00-deda-4190-98ff-f0d564ad4bec
+		summarizeBy: none
+		sourceColumn: retour_id
+
+	column ligne_id
+		dataType: int64
+		isHidden
+		lineageTag: cfadd8c5-2fca-43c4-8d67-c8a18aef5e7d
+		summarizeBy: none
+		sourceColumn: ligne_id
+
+	column commande_id
+		dataType: int64
+		isHidden
+		lineageTag: a868e3a4-1300-4f70-8beb-65a727c6e2e4
+		summarizeBy: none
+		sourceColumn: commande_id
+
+	column date_id
+		dataType: int64
+		isHidden
+		lineageTag: 4f7d85fb-89ff-4172-b586-48cd41dd71e7
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column quantite_retournee
+		dataType: int64
+		lineageTag: 9b6f6b41-9c7a-4b62-b218-e78dd4bdce4a
+		summarizeBy: sum
+		sourceColumn: quantite_retournee
+
+	column montant_rembourse_mad
+		dataType: double
+		lineageTag: edd99272-09f8-43fc-a6cd-32f64461cd76
+		summarizeBy: sum
+		sourceColumn: montant_rembourse_mad
+
+	column motif
+		dataType: string
+		lineageTag: 4c976922-264b-4541-984f-88ded149aebe
+		summarizeBy: none
+		sourceColumn: motif
+
+	partition fact_retours = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_retours.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"retour_id", Int64.Type}, {"ligne_id", Int64.Type}, {"commande_id", Int64.Type}, {"date_id", Int64.Type}, {"quantite_retournee", Int64.Type}, {"montant_rembourse_mad", type number}, {"motif", type text}}, "en-US")
+				in
+				    Types
+

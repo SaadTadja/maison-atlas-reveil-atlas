@@ -1,0 +1,53 @@
+relationship e316c885-1b52-45fc-a04c-10710884fcf1
+	fromColumn: fact_commandes.client_id
+	toColumn: dim_client.client_id
+
+relationship bcf21c23-1d2f-47ef-ae86-c0da62acd3e4
+	fromColumn: fact_commandes.date_id
+	toColumn: dim_date.date_id
+
+relationship 9ae6ba69-ae27-49b5-95bd-62bca93f54db
+	fromColumn: fact_commandes.magasin_id
+	toColumn: dim_magasin.magasin_id
+
+relationship 1b3ec47e-d5b1-4c2f-8dea-534ea227e670
+	fromColumn: fact_lignes_commande.commande_id
+	toColumn: fact_commandes.commande_id
+
+relationship c587e1cd-7218-4514-a48b-6678842ee5d6
+	fromColumn: fact_lignes_commande.produit_id
+	toColumn: dim_produit.produit_id
+
+relationship ec28967f-4359-4edd-ba6b-ce2a17544619
+	fromColumn: fact_retours.ligne_id
+	toColumn: fact_lignes_commande.ligne_id
+
+relationship d0d7d80c-d9f5-4514-b9bb-4f1b44e246c9
+	isActive: false
+	fromColumn: fact_retours.date_id
+	toColumn: dim_date.date_id
+
+relationship 161e3f73-a1e8-4092-b8f4-c4c6b0b762d7
+	fromColumn: fact_contacts.client_id
+	toColumn: dim_client.client_id
+
+relationship eaf24614-b349-46a4-9983-98dae6909e1a
+	fromColumn: fact_contacts.date_envoi_id
+	toColumn: dim_date.date_id
+
+relationship efdbdcc4-f947-4db0-99a0-058e5d768654
+	fromColumn: fact_contacts.offre_id
+	toColumn: dim_offre.offre_id
+
+relationship 71180b27-742c-4047-a5df-6ba6dc60d79f
+	fromColumn: dim_offre.campagne_id
+	toColumn: dim_campagne.campagne_id
+
+relationship 3a35b94f-1fdc-4236-b556-8dbb81e58fc1
+	fromColumn: fact_test_reveil.client_id
+	toColumn: dim_client.client_id
+
+relationship 2dd1557b-ac06-423b-8817-0e584307773b
+	fromColumn: fact_test_reveil.offre_id
+	toColumn: dim_offre.offre_id
+

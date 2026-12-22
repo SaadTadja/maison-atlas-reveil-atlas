@@ -1,0 +1,89 @@
+table res_bilan
+	lineageTag: e44690a3-9289-4a96-b56a-7e7abf4e8ac9
+
+	column Offre
+		dataType: string
+		lineageTag: 2d8aa53f-968f-4fdb-91f5-87d4052cc07c
+		summarizeBy: none
+		sourceColumn: offre
+
+	column 'Clients ciblés'
+		dataType: double
+		formatString: #,0
+		lineageTag: 0bd8e061-b889-49be-bf26-325eaddbf07f
+		summarizeBy: none
+		sourceColumn: clients_cibles
+
+	column 'Acheteurs en plus'
+		dataType: double
+		formatString: #,0
+		lineageTag: daa7d8d7-c37c-4391-8cac-b8efae4b0c30
+		summarizeBy: none
+		sourceColumn: acheteurs_en_plus
+
+	column 'CA en plus'
+		dataType: double
+		formatString: #,0
+		lineageTag: 54148c80-67fc-4b00-b7cb-d49e0edee906
+		summarizeBy: none
+		sourceColumn: ca_en_plus
+
+	column Remises
+		dataType: double
+		formatString: #,0
+		lineageTag: 8f22baa8-bfb7-477c-adcc-024afff712d7
+		summarizeBy: none
+		sourceColumn: remises
+
+	column 'Livraisons offertes'
+		dataType: double
+		formatString: #,0
+		lineageTag: f9176cd5-e2ef-48cc-982b-2e88ff51c60b
+		summarizeBy: none
+		sourceColumn: livraisons_offertes
+
+	column 'Marge incrémentale'
+		dataType: double
+		formatString: #,0
+		lineageTag: 6e075fed-93b4-40ae-9491-49c76302fb5b
+		summarizeBy: none
+		sourceColumn: marge_incrementale_avant_couts
+
+	column Messages
+		dataType: double
+		formatString: #,0
+		lineageTag: 3c6f4f17-9917-41bd-9955-7a87b01e932f
+		summarizeBy: none
+		sourceColumn: cout_messages
+
+	column Création
+		dataType: double
+		formatString: #,0
+		lineageTag: a73e9abe-fb46-4562-a1f9-c4fef596c632
+		summarizeBy: none
+		sourceColumn: creation
+
+	column 'Gain net'
+		dataType: double
+		formatString: #,0
+		lineageTag: dc98fb21-0eb0-4cea-b525-8e6181605f25
+		summarizeBy: none
+		sourceColumn: gain_net
+
+	column 'Gain par MAD dépensé'
+		dataType: double
+		formatString: #,0
+		lineageTag: 1cf27935-d8de-430b-a436-89f0d704f13d
+		summarizeBy: none
+		sourceColumn: gain_par_mad_depense
+
+	partition res_bilan = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "res_bilan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"offre", type text}, {"clients_cibles", type number}, {"acheteurs_en_plus", type number}, {"ca_en_plus", type number}, {"remises", type number}, {"livraisons_offertes", type number}, {"marge_incrementale_avant_couts", type number}, {"cout_messages", type number}, {"creation", type number}, {"gain_net", type number}, {"gain_par_mad_depense", type number}}, "en-US")
+				in
+				    Types
+

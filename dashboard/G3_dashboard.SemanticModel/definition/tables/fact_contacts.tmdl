@@ -1,0 +1,90 @@
+table fact_contacts
+	lineageTag: ea6807c2-825e-4911-9462-7c0ad12733a3
+
+	column contact_id
+		dataType: int64
+		isHidden
+		lineageTag: dbf90daf-1518-492f-8427-7f02f8d61ed2
+		summarizeBy: none
+		sourceColumn: contact_id
+
+	column campagne_id
+		dataType: string
+		isHidden
+		lineageTag: 60091d65-dc3c-468b-b10b-e749fc4d7a95
+		summarizeBy: none
+		sourceColumn: campagne_id
+
+	column offre_id
+		dataType: string
+		isHidden
+		lineageTag: 84711f6c-6692-4f16-bb7b-67c78375a0f5
+		summarizeBy: none
+		sourceColumn: offre_id
+
+	column client_id
+		dataType: int64
+		isHidden
+		lineageTag: 337a5f91-c7d0-4db0-8fa3-c673bb19bc3c
+		summarizeBy: none
+		sourceColumn: client_id
+
+	column date_envoi_id
+		dataType: int64
+		isHidden
+		lineageTag: ea01f37b-48e6-4c8d-add5-9cc82fbdf112
+		summarizeBy: none
+		sourceColumn: date_envoi_id
+
+	column groupe
+		dataType: string
+		lineageTag: 5ef07220-4031-4b5c-923f-820223ef3367
+		summarizeBy: none
+		sourceColumn: groupe
+
+	column canal_contact
+		dataType: string
+		lineageTag: 941231c2-d852-44e8-8a45-2de6c001e1ab
+		summarizeBy: none
+		sourceColumn: canal_contact
+
+	column delivre
+		dataType: int64
+		lineageTag: 47fcd257-45ca-4f9b-a5d3-87597d12a3ea
+		summarizeBy: sum
+		sourceColumn: delivre
+
+	column ouvert
+		dataType: double
+		lineageTag: 00a9544f-149c-4d6c-adbd-6cb477810277
+		summarizeBy: sum
+		sourceColumn: ouvert
+
+	column clique
+		dataType: int64
+		lineageTag: 21f79fa7-e30b-4c59-bfd8-0c5471f86f1a
+		summarizeBy: sum
+		sourceColumn: clique
+
+	column desabonne
+		dataType: int64
+		lineageTag: d9900d59-9376-44c2-ba0b-6a129478e4fe
+		summarizeBy: sum
+		sourceColumn: desabonne
+
+	column cout_contact_mad
+		dataType: double
+		lineageTag: 3fbeb30e-8366-42fa-b4cc-615c11884a2d
+		summarizeBy: sum
+		sourceColumn: cout_contact_mad
+
+	partition fact_contacts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_contacts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"contact_id", Int64.Type}, {"campagne_id", type text}, {"offre_id", type text}, {"client_id", Int64.Type}, {"date_envoi_id", Int64.Type}, {"groupe", type text}, {"canal_contact", type text}, {"delivre", Int64.Type}, {"ouvert", type number}, {"clique", Int64.Type}, {"desabonne", Int64.Type}, {"cout_contact_mad", type number}}, "en-US")
+				in
+				    Types
+

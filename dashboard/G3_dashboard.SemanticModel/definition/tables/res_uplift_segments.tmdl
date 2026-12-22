@@ -1,0 +1,85 @@
+table res_uplift_segments
+	lineageTag: 27c7d206-239e-46ba-8f09-ba1205fc395c
+
+	column dimension
+		dataType: string
+		lineageTag: a646436c-4378-4a36-8d50-58b1c3e6fa67
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column segment
+		dataType: string
+		lineageTag: a3808b9d-1360-4654-8878-b8e30d5b6f7f
+		summarizeBy: none
+		sourceColumn: segment
+
+	column offre
+		dataType: string
+		lineageTag: 71767fd2-4066-47f9-ad2a-7619163f45f7
+		summarizeBy: none
+		sourceColumn: offre
+
+	column n_offre
+		dataType: int64
+		lineageTag: 488b7bab-9359-4245-b19a-9e1ef0bc6919
+		summarizeBy: none
+		sourceColumn: n_offre
+
+	column n_temoin
+		dataType: int64
+		lineageTag: bebac94e-5675-404e-a2b8-9768382b3be5
+		summarizeBy: none
+		sourceColumn: n_temoin
+
+	column taux_temoin
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 683a2640-c5a9-4ab2-ba3e-a3b4f98869d3
+		summarizeBy: none
+		sourceColumn: taux_temoin
+
+	column taux_offre
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7cd86353-2526-4950-9aa1-f41acf3b868d
+		summarizeBy: none
+		sourceColumn: taux_offre
+
+	column 'Uplift (pts)'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 99e919cc-759c-4385-9115-bfa80938e6af
+		summarizeBy: none
+		sourceColumn: uplift_pts
+
+	column ic_bas
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f8a499f1-5d95-4666-a517-99f5779c0ec1
+		summarizeBy: none
+		sourceColumn: ic_bas
+
+	column ic_haut
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b0c9ec91-825f-417e-81b2-263ce24ff18c
+		summarizeBy: none
+		sourceColumn: ic_haut
+
+	column 'Δ marge / client'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: e1928edf-4c99-4d55-b9b8-fb49ce980165
+		summarizeBy: none
+		sourceColumn: delta_marge
+
+	partition res_uplift_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "res_uplift_segments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"dimension", type text}, {"segment", type text}, {"offre", type text}, {"n_offre", Int64.Type}, {"n_temoin", Int64.Type}, {"taux_temoin", type number}, {"taux_offre", type number}, {"uplift_pts", type number}, {"ic_bas", type number}, {"ic_haut", type number}, {"delta_marge", type number}}, "en-US")
+				in
+				    Types
+

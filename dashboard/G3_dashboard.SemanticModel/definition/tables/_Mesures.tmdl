@@ -1,0 +1,245 @@
+table _Mesures
+	lineageTag: a48ab4b8-6e61-4212-b86d-6a127e7a3eab
+
+	measure 'CA net' = SUM ( fact_commandes[ca_net] )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 302df5fa-326d-4af3-a131-28348f3a01c5
+
+	measure Commandes = COUNTROWS ( fact_commandes )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: f2727f57-67a8-45e6-be33-6591d6253f44
+
+	measure 'Clients acheteurs' = DISTINCTCOUNT ( fact_commandes[client_id] )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 70a84d8e-0fce-4e08-9385-b4c053bdd92e
+
+	measure 'Panier moyen' = DIVIDE ( [CA net], [Commandes] )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 05ac7f17-5377-40fe-b5a7-f498bdea9231
+
+	measure 'Fréquence d''achat' = DIVIDE ( [Commandes], [Clients acheteurs] )
+		formatString: 0.00
+		displayFolder: 1 Activité
+		lineageTag: fff479b1-03fb-40a6-bdb2-fa83adc6be91
+
+	measure 'Articles par commande' = DIVIDE ( SUM ( fact_commandes[nb_articles] ), [Commandes] )
+		formatString: 0.00
+		displayFolder: 1 Activité
+		lineageTag: 4e9b5980-bea3-43a0-8966-817e8d494773
+
+	measure Marge = SUM ( fact_commandes[marge] )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 8aba2aa0-eb4e-409e-b098-5235746ef1fb
+
+	measure 'Taux de marge' = DIVIDE ( [Marge], [CA net] )
+		formatString: 0.0%
+		displayFolder: 1 Activité
+		lineageTag: 64c24ae2-23ee-4e91-b354-4a27c000fa1c
+
+	measure 'Montant retourné' = SUM ( fact_commandes[montant_retourne] )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: dc1098f4-6ff9-4983-a1d3-2a4af0a8ae31
+
+	measure 'Taux de retour' = DIVIDE ( [Montant retourné], [CA net] )
+		formatString: 0.0%
+		displayFolder: 1 Activité
+		lineageTag: 673b8fbf-7b2b-4721-ac37-be71c192024b
+
+	measure 'Retours à la date de retour' = CALCULATE ( SUM ( fact_retours[montant_rembourse_mad] ), USERELATIONSHIP ( fact_retours[date_id], dim_date[date_id] ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 67026d22-af6b-4da6-a240-970db7004d4a
+
+	measure 'CA net 12 mois' = CALCULATE ( [CA net], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: d9c666c4-c39a-43a1-a414-8ca758261eca
+
+	measure 'Commandes 12 mois' = CALCULATE ( [Commandes], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 8d9c3950-078e-4952-be8d-4e8d637c0e9f
+
+	measure 'Clients actifs 12 mois' = CALCULATE ( [Clients acheteurs], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: e61f23aa-5103-431c-be31-e1e8d269a577
+
+	measure 'Panier moyen 12 mois' = CALCULATE ( [Panier moyen], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: 39a45fdb-59dd-4bf0-92cf-b49c6e79eee5
+
+	measure 'Marge 12 mois' = CALCULATE ( [Marge], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: #,0
+		displayFolder: 1 Activité
+		lineageTag: f368f84e-f05a-48da-b999-eac8f7de7ca4
+
+	measure 'Taux de retour 12 mois' = CALCULATE ( [Taux de retour], dim_date[date] > DATE ( 2025, 9, 7 ), dim_date[date] <= DATE ( 2026, 9, 7 ) )
+		formatString: 0.0%
+		displayFolder: 1 Activité
+		lineageTag: 29cd2c17-39aa-4bd9-aee9-14ab3b7eecf9
+
+	measure Clients = COUNTROWS ( dim_client )
+		formatString: #,0
+		displayFolder: 2 Clients
+		lineageTag: cfcc4021-0871-4f9a-8f5f-8b146db548a0
+
+	measure 'Clients endormis' = CALCULATE ( [Clients], dim_client[etat_07_09] = "Endormi (≥ 120 j)" )
+		formatString: #,0
+		displayFolder: 2 Clients
+		lineageTag: 97f7fe3e-a46c-477f-9c1f-41c1f8591de3
+
+	measure 'Part endormis' = DIVIDE ( [Clients endormis], CALCULATE ( [Clients], dim_client[etat_07_09] <> "Jamais acheté" ) )
+		formatString: 0.0%
+		displayFolder: 2 Clients
+		lineageTag: ab211330-8c96-42e3-a497-4676d7f2955d
+
+	measure 'Clients de la campagne' = CALCULATE ( [Clients], KEEPFILTERS ( dim_client[segment_endormi] <> "" ) )
+		formatString: #,0
+		displayFolder: 2 Clients
+		lineageTag: 1cfc2429-3f65-487e-814e-d9db9ce0bc2b
+
+	measure 'Montant moyen par client' = AVERAGE ( dim_client[montant] )
+		formatString: #,0
+		displayFolder: 2 Clients
+		lineageTag: 1f96b925-0287-438d-8830-18c4d73f4683
+
+	measure 'Récence moyenne (jours)' = AVERAGE ( dim_client[recence] )
+		formatString: #,0
+		displayFolder: 2 Clients
+		lineageTag: 778fa65d-1999-4e8e-95c0-7704186db2a5
+
+	measure 'Commandes moyennes par client' = AVERAGE ( dim_client[frequence] )
+		formatString: 0.0
+		displayFolder: 2 Clients
+		lineageTag: 1f92aa0d-b6d6-4b83-8a15-eddc6b8d2165
+
+	measure 'Clients tirés au sort' = COUNTROWS ( fact_test_reveil )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: f1ea365f-063c-4b78-8d48-32f7f6797e57
+
+	measure 'Acheteurs 30 j' = SUM ( fact_test_reveil[achat_30j] )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: e57d2412-d5e6-4a9a-ade9-e7f0f1a32e55
+
+	measure 'Taux de réachat 30 j' = AVERAGE ( fact_test_reveil[achat_30j] )
+		formatString: 0.0%
+		displayFolder: 3 Test A/B
+		lineageTag: c5fd3621-0991-4e45-9a0a-e984e078e1c1
+
+	measure 'Taux de réachat témoin' = CALCULATE ( [Taux de réachat 30 j], REMOVEFILTERS ( dim_offre ), REMOVEFILTERS ( fact_test_reveil[groupe_test] ), fact_test_reveil[offre_id] = "C1-T" )
+		formatString: 0.0%
+		displayFolder: 3 Test A/B
+		lineageTag: 92eab285-71ea-473e-9750-b78f6d97b42d
+
+	measure 'Écart vs témoin (pts)' = IF ( ISBLANK ( [Clients tirés au sort] ) || ( MIN ( fact_test_reveil[offre_id] ) = "C1-T" && MAX ( fact_test_reveil[offre_id] ) = "C1-T" ), BLANK (), ( [Taux de réachat 30 j] - [Taux de réachat témoin] ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Test A/B
+		lineageTag: 2dc95ead-3b1b-42f0-a513-64d59cd58101
+
+	measure 'CA par client 30 j' = AVERAGE ( fact_test_reveil[ca_30j] )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 1972b770-4f72-4cd0-879d-fea54259ef7a
+
+	measure 'Marge nette par client' = AVERAGE ( fact_test_reveil[marge_nette] )
+		formatString: #,0.0
+		displayFolder: 3 Test A/B
+		lineageTag: f55b7a57-8a2a-47c0-a581-001c23691f89
+
+	measure 'Marge nette par client témoin' = CALCULATE ( [Marge nette par client], REMOVEFILTERS ( dim_offre ), REMOVEFILTERS ( fact_test_reveil[groupe_test] ), fact_test_reveil[offre_id] = "C1-T" )
+		formatString: #,0.0
+		displayFolder: 3 Test A/B
+		lineageTag: 0928a2e4-d01a-483c-9ea6-6d832ac3faf5
+
+	measure 'Δ marge vs témoin (MAD)' = IF ( ISBLANK ( [Clients tirés au sort] ) || ( MIN ( fact_test_reveil[offre_id] ) = "C1-T" && MAX ( fact_test_reveil[offre_id] ) = "C1-T" ), BLANK (), [Marge nette par client] - [Marge nette par client témoin] )
+		formatString: +#,0.0;-#,0.0;0
+		displayFolder: 3 Test A/B
+		lineageTag: 7b833062-8fee-4cb8-b5aa-9eb60aaa824c
+
+	measure 'Marge incrémentale (MAD)' =
+			SUMX ( FILTER ( VALUES ( fact_test_reveil[offre_id] ), fact_test_reveil[offre_id] <> "C1-T" ),
+			    CALCULATE ( [Clients tirés au sort] ) * ( CALCULATE ( [Marge nette par client] ) - [Marge nette par client témoin] ) )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 075df071-3d91-4121-b3ba-fb3b8297f8e9
+
+	measure 'Création (MAD)' = 12500 * COUNTROWS ( FILTER ( VALUES ( fact_test_reveil[offre_id] ), fact_test_reveil[offre_id] <> "C1-T" ) )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 4f78e6a0-0785-45c8-9404-6c013f834db9
+
+	measure 'Gain net (MAD)' = [Marge incrémentale (MAD)] - [Création (MAD)]
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 02d9e34b-68f0-4472-9762-8c61764b03fc
+
+	measure 'Remises accordées' = SUM ( fact_test_reveil[remise_30j] )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 846fa9e0-32d2-4fbd-84a2-bb3bd55038d1
+
+	measure 'Coût des messages' = SUM ( fact_test_reveil[cout_contact_mad] )
+		formatString: #,0
+		displayFolder: 3 Test A/B
+		lineageTag: 6ef37a1e-a092-4722-8bfe-fa46fea1a77e
+
+	measure 'Taux de désabonnement' = AVERAGE ( fact_test_reveil[desabonne] )
+		formatString: 0.00%
+		displayFolder: 3 Test A/B
+		lineageTag: d7c839da-aede-4a60-81fe-cb370a7000fd
+
+	measure 'Taux de retour 30 j' = DIVIDE ( SUM ( fact_test_reveil[retour_30j] ), SUM ( fact_test_reveil[ca_30j] ) )
+		formatString: 0.0%
+		displayFolder: 3 Test A/B
+		lineageTag: 55f618eb-00d6-420c-ae29-51b6692d3d06
+
+	measure 'Messages envoyés' = CALCULATE ( COUNTROWS ( fact_contacts ), fact_contacts[groupe] = "Traitement" )
+		formatString: #,0
+		displayFolder: 4 Entonnoir
+		lineageTag: c2155699-6894-498e-a572-76fb27da9977
+
+	measure 'Messages délivrés' = SUM ( fact_contacts[delivre] )
+		formatString: #,0
+		displayFolder: 4 Entonnoir
+		lineageTag: f57dd3ae-6b7e-4523-a455-c9e6c188c104
+
+	measure 'Messages ouverts' = SUM ( fact_contacts[ouvert] )
+		formatString: #,0
+		displayFolder: 4 Entonnoir
+		lineageTag: aced3a01-2fbc-4889-aaba-bd44a4368805
+
+	measure 'Messages cliqués' = SUM ( fact_contacts[clique] )
+		formatString: #,0
+		displayFolder: 4 Entonnoir
+		lineageTag: 3340fa0b-3611-43e6-8477-858e18729cff
+
+	measure 'Taux de clic' = DIVIDE ( [Messages cliqués], [Messages délivrés] )
+		formatString: 0.0%
+		displayFolder: 4 Entonnoir
+		lineageTag: 3e46fa9a-f562-4b94-a6ee-351ddab29532
+
+	column Valeur
+		dataType: double
+		isHidden
+		lineageTag: 69c826a5-4c92-46e9-9bb3-7bea367dd2f8
+		summarizeBy: none
+		sourceColumn: Valeur
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Valeur = number], {})
+				in
+				    Source
+

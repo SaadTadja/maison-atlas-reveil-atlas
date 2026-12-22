@@ -1,0 +1,55 @@
+table dim_offre
+	lineageTag: 9a5f227e-14f6-40a3-8ff9-45bbfdacfb2d
+
+	column offre_id
+		dataType: string
+		lineageTag: 8022986d-c044-4471-8c9c-c741b2eb065c
+		summarizeBy: none
+		sourceColumn: offre_id
+
+	column campagne_id
+		dataType: string
+		lineageTag: 4f69c3e8-0f5f-4185-860b-c15c65a6205d
+		summarizeBy: none
+		sourceColumn: campagne_id
+
+	column nom_offre
+		dataType: string
+		lineageTag: 284e4d6a-1b5f-496a-b95a-80263cd55812
+		summarizeBy: none
+		sourceColumn: nom_offre
+
+	column description
+		dataType: string
+		lineageTag: b0b48208-06a7-40b7-8f95-8d874b8592e5
+		summarizeBy: none
+		sourceColumn: description
+
+	column code_promo
+		dataType: string
+		lineageTag: 43385499-c823-426d-a64d-79c77552f8c3
+		summarizeBy: none
+		sourceColumn: code_promo
+
+	column remise_pct
+		dataType: int64
+		lineageTag: 13142330-1aac-486a-b131-14c4efc556d1
+		summarizeBy: none
+		sourceColumn: remise_pct
+
+	column livraison_offerte
+		dataType: int64
+		lineageTag: 12b70a30-20df-4770-a0e1-6fdf0cf08236
+		summarizeBy: none
+		sourceColumn: livraison_offerte
+
+	partition dim_offre = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_offre.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"offre_id", type text}, {"campagne_id", type text}, {"nom_offre", type text}, {"description", type text}, {"code_promo", type text}, {"remise_pct", Int64.Type}, {"livraison_offerte", Int64.Type}}, "en-US")
+				in
+				    Types
+

@@ -1,0 +1,73 @@
+table res_effets
+	lineageTag: 10ae0a47-5ea7-40ed-81c8-7c16d94ba675
+
+	column Comparaison
+		dataType: string
+		lineageTag: 60197a4e-cec4-46e6-b5a5-fa91adab4836
+		summarizeBy: none
+		sourceColumn: comparaison
+
+	column Indicateur
+		dataType: string
+		lineageTag: 57bc1fe3-e31f-4dc9-bd02-65da57e3a8dc
+		summarizeBy: none
+		sourceColumn: indicateur
+
+	column 'Groupe 1'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6334cc0a-3df8-48ed-b528-17658505e3ab
+		summarizeBy: none
+		sourceColumn: valeur_groupe_1
+
+	column 'Groupe 2'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 220f922f-d023-49f8-aba4-57cfd00659d6
+		summarizeBy: none
+		sourceColumn: valeur_groupe_2
+
+	column Écart
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c0d9c221-6ecb-4002-a0cc-9d4ea1e030ce
+		summarizeBy: none
+		sourceColumn: ecart
+
+	column 'IC 95 % bas'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d8cc4427-b48c-400a-bb59-4fca061bdc5f
+		summarizeBy: none
+		sourceColumn: ic_bas
+
+	column 'IC 95 % haut'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 029ef15e-d661-4567-8b7d-ee5a0db66f43
+		summarizeBy: none
+		sourceColumn: ic_haut
+
+	column p-value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 433107ec-71c3-4291-8254-5e13607c42e8
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column Conclusion
+		dataType: string
+		lineageTag: 9f782426-f71c-4742-9f49-ea6f9be4e0e5
+		summarizeBy: none
+		sourceColumn: conclusion
+
+	partition res_effets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "res_effets.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"comparaison", type text}, {"indicateur", type text}, {"valeur_groupe_1", type number}, {"valeur_groupe_2", type number}, {"ecart", type number}, {"ic_bas", type number}, {"ic_haut", type number}, {"p_value", type number}, {"conclusion", type text}}, "en-US")
+				in
+				    Types
+

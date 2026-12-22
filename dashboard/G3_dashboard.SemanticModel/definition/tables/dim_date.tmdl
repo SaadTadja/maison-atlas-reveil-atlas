@@ -1,0 +1,94 @@
+table dim_date
+	lineageTag: 09d70668-cede-4708-842f-7d41f0ec1612
+	dataCategory: Time
+
+	column date_id
+		dataType: int64
+		lineageTag: b7eb52e4-ac6a-4dd4-94e1-9cd724503ba9
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: afa79931-a424-49bf-8cb4-d6766fdc1d76
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annee
+		dataType: int64
+		lineageTag: 6a56b840-50bd-46ec-9e43-7a640e58c5d4
+		summarizeBy: none
+		sourceColumn: annee
+
+	column trimestre
+		dataType: int64
+		lineageTag: e2c4d9c8-7b30-4d10-9919-717379efb170
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column mois
+		dataType: int64
+		lineageTag: 7e4966e9-86f9-4eb1-9006-b0a075896bb2
+		summarizeBy: none
+		sourceColumn: mois
+
+	column nom_mois
+		dataType: string
+		lineageTag: fe98be44-baf1-4e52-a208-4587db5bfd07
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+	column annee_mois
+		dataType: string
+		lineageTag: 88881025-66f6-4337-9d00-b70e5a029e86
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+	column semaine_iso
+		dataType: int64
+		lineageTag: 91a3d177-ea03-482e-8154-ff1fab669d1f
+		summarizeBy: none
+		sourceColumn: semaine_iso
+
+	column debut_semaine
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1e0ffdc2-ed30-4aec-8dd7-7dde2ae52837
+		summarizeBy: none
+		sourceColumn: debut_semaine
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column jour_semaine
+		dataType: string
+		lineageTag: 0ae7d94d-e27b-40e1-9d29-85b4fdc52746
+		summarizeBy: none
+		sourceColumn: jour_semaine
+
+	column est_weekend
+		dataType: int64
+		lineageTag: 7b86cfbb-e0e2-4a48-af69-e643cbbd353c
+		summarizeBy: none
+		sourceColumn: est_weekend
+
+	column evenement
+		dataType: string
+		lineageTag: 9e420587-5b25-418b-b894-92f2bbdbcb00
+		summarizeBy: none
+		sourceColumn: evenement
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"date_id", Int64.Type}, {"date", type date}, {"annee", Int64.Type}, {"trimestre", Int64.Type}, {"mois", Int64.Type}, {"nom_mois", type text}, {"annee_mois", type text}, {"semaine_iso", Int64.Type}, {"debut_semaine", type date}, {"jour_semaine", type text}, {"est_weekend", Int64.Type}, {"evenement", type text}}, "en-US")
+				in
+				    Types
+

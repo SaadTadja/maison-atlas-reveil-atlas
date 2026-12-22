@@ -1,0 +1,71 @@
+table fact_lignes_commande
+	lineageTag: 9c2541db-27fd-49fe-bbd2-676ce647cbce
+
+	column ligne_id
+		dataType: int64
+		isHidden
+		lineageTag: eabc8119-d5f4-4760-b7ac-974370aa500c
+		summarizeBy: none
+		sourceColumn: ligne_id
+
+	column commande_id
+		dataType: int64
+		isHidden
+		lineageTag: f4a6ae93-052f-4cea-b6cf-5ebdd1f1a9ec
+		summarizeBy: none
+		sourceColumn: commande_id
+
+	column produit_id
+		dataType: int64
+		isHidden
+		lineageTag: 3f546f38-5f03-44ee-9aa0-c4a007f6f3cc
+		summarizeBy: none
+		sourceColumn: produit_id
+
+	column quantite
+		dataType: int64
+		lineageTag: 77adfafd-4d8c-416c-9e2f-88cc8c5291ce
+		summarizeBy: sum
+		sourceColumn: quantite
+
+	column prix_unitaire_mad
+		dataType: double
+		lineageTag: 586b837e-fa28-47ce-9a28-20631d1d4fe6
+		summarizeBy: sum
+		sourceColumn: prix_unitaire_mad
+
+	column montant_brut_mad
+		dataType: double
+		lineageTag: 639e40cf-79b5-4850-8fac-d8bdaa8d68b2
+		summarizeBy: sum
+		sourceColumn: montant_brut_mad
+
+	column remise_mad
+		dataType: double
+		lineageTag: 06bac39b-30ca-4a63-996c-aaf0a0c6e2ec
+		summarizeBy: sum
+		sourceColumn: remise_mad
+
+	column montant_net_mad
+		dataType: double
+		formatString: #,0
+		lineageTag: 03407669-3b10-4d55-bd89-a2251ce62256
+		summarizeBy: sum
+		sourceColumn: montant_net_mad
+
+	column cout_produits
+		dataType: double
+		lineageTag: dcf4bfd2-50cb-4bf9-aa74-fefdbabef18b
+		summarizeBy: sum
+		sourceColumn: cout_produits
+
+	partition fact_lignes_commande = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_lignes_commande.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"ligne_id", Int64.Type}, {"commande_id", Int64.Type}, {"produit_id", Int64.Type}, {"quantite", Int64.Type}, {"prix_unitaire_mad", type number}, {"montant_brut_mad", type number}, {"remise_mad", type number}, {"montant_net_mad", type number}, {"cout_produits", type number}}, "en-US")
+				in
+				    Types
+

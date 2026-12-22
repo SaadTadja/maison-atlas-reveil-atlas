@@ -1,0 +1,5 @@
+expression DossierDonnees = "C:\maison-atlas-reveil-atlas\dashboard\donnees\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3744bf0a-6d14-4f77-9ca5-74e2bde79cde
+
+	annotation PBI_ResultType = Text
+

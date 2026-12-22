@@ -1,0 +1,115 @@
+table fact_commandes
+	lineageTag: 81da4634-a1b9-4a37-8219-f2f34c67d216
+
+	column commande_id
+		dataType: int64
+		isHidden
+		lineageTag: 03d1ae0e-f524-4624-b585-a3b2d7f30be4
+		summarizeBy: none
+		sourceColumn: commande_id
+
+	column date_id
+		dataType: int64
+		isHidden
+		lineageTag: 87a0b0ee-1ebc-474a-bbcd-3f2e3fb4a2e3
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column client_id
+		dataType: int64
+		isHidden
+		lineageTag: 80132310-ae72-49d8-9a78-4da84b1eb7da
+		summarizeBy: none
+		sourceColumn: client_id
+
+	column magasin_id
+		dataType: int64
+		isHidden
+		lineageTag: 09f14245-8e3c-45ac-942c-6ba4f6c6ea27
+		summarizeBy: none
+		sourceColumn: magasin_id
+
+	column canal_vente
+		dataType: string
+		lineageTag: 3d95002e-c60c-452b-b80d-99ad047f7559
+		summarizeBy: none
+		sourceColumn: canal_vente
+
+	column code_promo
+		dataType: string
+		lineageTag: 358267ae-ef2e-43b6-bcbb-674351bab9c3
+		summarizeBy: none
+		sourceColumn: code_promo
+
+	column frais_livraison_factures_mad
+		dataType: double
+		lineageTag: 9d6c4c33-7868-4167-89c9-615a676feb62
+		summarizeBy: sum
+		sourceColumn: frais_livraison_factures_mad
+
+	column cout_livraison_mad
+		dataType: double
+		lineageTag: e965fc51-504f-40d2-8ac0-00c06a744573
+		summarizeBy: sum
+		sourceColumn: cout_livraison_mad
+
+	column nb_articles
+		dataType: int64
+		lineageTag: 4594e3ea-0634-4e65-888a-79aa9a032fba
+		summarizeBy: sum
+		sourceColumn: nb_articles
+
+	column ca_brut
+		dataType: double
+		lineageTag: f89b3424-dc39-45ef-82ce-e51c0f7deb80
+		summarizeBy: sum
+		sourceColumn: ca_brut
+
+	column remise
+		dataType: double
+		lineageTag: cd6e9a77-1823-43cd-8b04-4849a4311934
+		summarizeBy: sum
+		sourceColumn: remise
+
+	column ca_net
+		dataType: double
+		formatString: #,0
+		lineageTag: 4387a88d-917c-4519-b480-90f73aafcfd4
+		summarizeBy: sum
+		sourceColumn: ca_net
+
+	column cout_produits
+		dataType: double
+		lineageTag: 5ff67b19-7810-46b2-a87d-4e8a43dfc982
+		summarizeBy: sum
+		sourceColumn: cout_produits
+
+	column marge
+		dataType: double
+		formatString: #,0
+		lineageTag: c5b47545-4f9b-4da4-a63f-e56f78c122dc
+		summarizeBy: sum
+		sourceColumn: marge
+
+	column montant_retourne
+		dataType: double
+		lineageTag: ef398548-4b98-44a1-94fc-0e155091038d
+		summarizeBy: sum
+		sourceColumn: montant_retourne
+
+	column marge_apres_retours
+		dataType: double
+		lineageTag: a56db385-6e9a-4c05-8975-7d0bbce38dbf
+		summarizeBy: sum
+		sourceColumn: marge_apres_retours
+
+	partition fact_commandes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_commandes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"commande_id", Int64.Type}, {"date_id", Int64.Type}, {"client_id", Int64.Type}, {"magasin_id", Int64.Type}, {"canal_vente", type text}, {"code_promo", type text}, {"frais_livraison_factures_mad", type number}, {"cout_livraison_mad", type number}, {"nb_articles", Int64.Type}, {"ca_brut", type number}, {"remise", type number}, {"ca_net", type number}, {"cout_produits", type number}, {"marge", type number}, {"montant_retourne", type number}, {"marge_apres_retours", type number}}, "en-US")
+				in
+				    Types
+

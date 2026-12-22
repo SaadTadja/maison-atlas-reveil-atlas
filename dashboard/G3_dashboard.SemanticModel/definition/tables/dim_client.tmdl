@@ -1,0 +1,160 @@
+table dim_client
+	lineageTag: 6c54a715-32d5-488c-aa87-4c3823efc9d1
+
+	column client_id
+		dataType: int64
+		lineageTag: 27d64dde-105f-4ce9-89dc-cef68641580d
+		summarizeBy: none
+		sourceColumn: client_id
+
+	column sexe
+		dataType: string
+		lineageTag: edc2c1b2-75a1-4576-898f-fd78c9d13335
+		summarizeBy: none
+		sourceColumn: sexe
+
+	column age
+		dataType: int64
+		lineageTag: c3a85d9c-f497-4cbd-ac7e-ee11bb0acda2
+		summarizeBy: none
+		sourceColumn: age
+
+	column ville
+		dataType: string
+		lineageTag: 0973c220-fe78-4fda-9919-8a0d08b4de93
+		summarizeBy: none
+		sourceColumn: ville
+
+	column region
+		dataType: string
+		lineageTag: 7fe671be-8438-40f0-92f6-1a0dcb9b4bff
+		summarizeBy: none
+		sourceColumn: region
+
+	column date_inscription
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6c3968ca-5cfd-47d1-8279-1a215b45d5fd
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column canal_acquisition
+		dataType: string
+		lineageTag: 74b21328-c95a-446c-826d-d85f7c616433
+		summarizeBy: none
+		sourceColumn: canal_acquisition
+
+	column canal_prefere
+		dataType: string
+		lineageTag: 844060db-aeba-47a5-8c45-714ae8008a6a
+		summarizeBy: none
+		sourceColumn: canal_prefere
+
+	column application_installee
+		dataType: int64
+		lineageTag: 0636b3c4-262a-4770-8562-6944fc8c010c
+		summarizeBy: none
+		sourceColumn: application_installee
+
+	column optin_email
+		dataType: int64
+		lineageTag: da9ea0bd-3d56-4ca7-a0fa-1fa006544794
+		summarizeBy: none
+		sourceColumn: optin_email
+
+	column optin_sms
+		dataType: int64
+		lineageTag: 0087f8f1-451d-4724-a26e-566433db07aa
+		summarizeBy: none
+		sourceColumn: optin_sms
+
+	column niveau_fidelite
+		dataType: string
+		lineageTag: 10353e44-522b-470a-8f59-960e0f80256c
+		summarizeBy: none
+		sourceColumn: niveau_fidelite
+
+	column recence
+		dataType: double
+		lineageTag: a405097e-ee78-4a24-8ebc-1b419a7af0ca
+		summarizeBy: none
+		sourceColumn: recence
+
+	column frequence
+		dataType: double
+		lineageTag: 4aa29333-ae28-441e-a1d0-f49d908573ae
+		summarizeBy: none
+		sourceColumn: frequence
+
+	column montant
+		dataType: double
+		lineageTag: afe54b97-66f0-4d90-89c5-7cb10b21bc30
+		summarizeBy: none
+		sourceColumn: montant
+
+	column R
+		dataType: double
+		lineageTag: 33214d5f-beb7-4224-ae97-398541eca124
+		summarizeBy: none
+		sourceColumn: R
+
+	column F
+		dataType: double
+		lineageTag: 5050d5f9-181b-4ce7-b5b9-a9d606fe9787
+		summarizeBy: none
+		sourceColumn: F
+
+	column M
+		dataType: double
+		lineageTag: 2573e350-0b58-45b6-a183-1c1c5d9deb5f
+		summarizeBy: none
+		sourceColumn: M
+
+	column segment_rfm
+		dataType: string
+		lineageTag: 75a8174b-d277-4233-9194-e53077b2b841
+		summarizeBy: none
+		sourceColumn: segment_rfm
+
+	column categorie_favorite
+		dataType: string
+		lineageTag: e2545d7b-191d-4f5a-931a-d2d4d4b263ae
+		summarizeBy: none
+		sourceColumn: categorie_favorite
+
+	column etat_07_09
+		dataType: string
+		lineageTag: 49611544-02d4-446e-9519-a6dd82f192b6
+		summarizeBy: none
+		sourceColumn: etat_07_09
+
+	column segment_endormi
+		dataType: string
+		lineageTag: 7a5fdfc4-a806-4c29-9f49-160ee289011f
+		summarizeBy: none
+		sourceColumn: segment_endormi
+
+	column tranche_recence
+		dataType: string
+		lineageTag: c89d090c-e0c1-4c9e-af95-4ca258682a73
+		summarizeBy: none
+		sourceColumn: tranche_recence
+
+	column joignable_par
+		dataType: string
+		lineageTag: 49f28dd1-715c-4df0-ba62-42c531f5ed4d
+		summarizeBy: none
+		sourceColumn: joignable_par
+
+	partition dim_client = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_client.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"client_id", Int64.Type}, {"sexe", type text}, {"age", Int64.Type}, {"ville", type text}, {"region", type text}, {"date_inscription", type date}, {"canal_acquisition", type text}, {"canal_prefere", type text}, {"application_installee", Int64.Type}, {"optin_email", Int64.Type}, {"optin_sms", Int64.Type}, {"niveau_fidelite", type text}, {"recence", type number}, {"frequence", type number}, {"montant", type number}, {"R", type number}, {"F", type number}, {"M", type number}, {"segment_rfm", type text}, {"categorie_favorite", type text}, {"etat_07_09", type text}, {"segment_endormi", type text}, {"tranche_recence", type text}, {"joignable_par", type text}}, "en-US")
+				in
+				    Types
+

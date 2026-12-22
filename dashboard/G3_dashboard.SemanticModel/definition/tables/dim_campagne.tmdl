@@ -1,0 +1,79 @@
+table dim_campagne
+	lineageTag: 676edc75-f478-4ca8-92fc-b10ead40fcef
+
+	column campagne_id
+		dataType: string
+		lineageTag: 8b15bc18-0115-4bd9-86d1-384f6a643cce
+		summarizeBy: none
+		sourceColumn: campagne_id
+
+	column nom_campagne
+		dataType: string
+		lineageTag: 3a0fae4c-8ce2-4bf9-8cb2-44eb0af9f62c
+		summarizeBy: none
+		sourceColumn: nom_campagne
+
+	column objectif
+		dataType: string
+		lineageTag: 3daf23ca-fc60-484c-8877-34601aa676ac
+		summarizeBy: none
+		sourceColumn: objectif
+
+	column cible
+		dataType: string
+		lineageTag: 59ca4353-f089-4b6f-b5a4-9b434a459359
+		summarizeBy: none
+		sourceColumn: cible
+
+	column date_lancement
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a3384a29-d474-4c50-b030-49bb66191095
+		summarizeBy: none
+		sourceColumn: date_lancement
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_fin
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4ebaf0a0-a5f3-418e-9f79-c1b951d70784
+		summarizeBy: none
+		sourceColumn: date_fin
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fenetre_mesure_jours
+		dataType: double
+		lineageTag: 8465c77e-2f80-4b15-8cd4-cb072a5ee79a
+		summarizeBy: none
+		sourceColumn: fenetre_mesure_jours
+
+	column dispositif_mesure
+		dataType: string
+		lineageTag: e3ce4504-e5db-4b3a-8d95-9533b8e45af7
+		summarizeBy: none
+		sourceColumn: dispositif_mesure
+
+	column canaux
+		dataType: string
+		lineageTag: 7c651a03-f200-4718-86ca-f02b1184c949
+		summarizeBy: none
+		sourceColumn: canaux
+
+	column budget_creation_mad
+		dataType: int64
+		lineageTag: d46a27bb-6055-42b5-a38f-f58eb6d8946c
+		summarizeBy: none
+		sourceColumn: budget_creation_mad
+
+	partition dim_campagne = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_campagne.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"campagne_id", type text}, {"nom_campagne", type text}, {"objectif", type text}, {"cible", type text}, {"date_lancement", type date}, {"date_fin", type date}, {"fenetre_mesure_jours", type number}, {"dispositif_mesure", type text}, {"canaux", type text}, {"budget_creation_mad", Int64.Type}}, "en-US")
+				in
+				    Types
+

@@ -1,0 +1,37 @@
+table res_qualite_donnees
+	lineageTag: 4a5bf4b4-d0cb-4bd5-92fd-5724c30d8d68
+
+	column 'Défaut trouvé'
+		dataType: string
+		lineageTag: ec7d97a9-fd2f-4586-ab0b-47218c3d2c7b
+		summarizeBy: none
+		sourceColumn: defaut
+
+	column Table
+		dataType: string
+		lineageTag: b71a71ff-f63e-462c-9daf-76658b7a167c
+		summarizeBy: none
+		sourceColumn: table_concernee
+
+	column Lignes
+		dataType: string
+		lineageTag: 0ed62b38-d85a-49e0-a5cf-1900989e3724
+		summarizeBy: none
+		sourceColumn: lignes
+
+	column Action
+		dataType: string
+		lineageTag: ebb5ac93-f330-4ebc-8860-8b3e16325241
+		summarizeBy: none
+		sourceColumn: action
+
+	partition res_qualite_donnees = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "res_qualite_donnees.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"defaut", type text}, {"table_concernee", type text}, {"lignes", type text}, {"action", type text}}, "en-US")
+				in
+				    Types
+

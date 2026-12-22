@@ -1,0 +1,19 @@
+magasin_id,nom_point_vente,type_point_vente,ville,region,surface_m2,date_ouverture
+1,Atlas Casablanca Maarif,Magasin,Casablanca,Casablanca-Settat,1400.0,2012-03-01
+2,Atlas Casablanca Anfa Place,Magasin,Casablanca,Casablanca-Settat,1100.0,2016-10-15
+3,Atlas Casablanca Sidi Maarouf,Magasin,Casablanca,Casablanca-Settat,900.0,2019-05-20
+4,Atlas Mohammedia,Magasin,Mohammedia,Casablanca-Settat,650.0,2018-09-01
+5,Atlas El Jadida,Magasin,El Jadida,Casablanca-Settat,600.0,2020-02-10
+6,Atlas Rabat Agdal,Magasin,Rabat,Rabat-Salé-Kénitra,1200.0,2013-04-01
+7,Atlas Rabat Hay Riad,Magasin,Rabat,Rabat-Salé-Kénitra,800.0,2021-06-01
+8,Atlas Salé,Magasin,Salé,Rabat-Salé-Kénitra,650.0,2019-11-01
+9,Atlas Kénitra,Magasin,Kénitra,Rabat-Salé-Kénitra,600.0,2020-09-15
+10,Atlas Marrakech Guéliz,Magasin,Marrakech,Marrakech-Safi,1100.0,2014-12-01
+11,Atlas Tanger Ville,Magasin,Tanger,Tanger-Tétouan-Al Hoceïma,1000.0,2015-06-01
+12,Atlas Tétouan,Magasin,Tétouan,Tanger-Tétouan-Al Hoceïma,550.0,2021-03-01
+13,Atlas Fès,Magasin,Fès,Fès-Meknès,900.0,2015-09-01
+14,Atlas Meknès,Magasin,Meknès,Fès-Meknès,600.0,2019-04-01
+15,Atlas Agadir,Magasin,Agadir,Souss-Massa,850.0,2017-11-01
+16,Atlas Oujda,Magasin,Oujda,Oriental,600.0,2020-05-01
+90,Site web maisonatlas.ma,Site web,National,National,,2017-01-15
+91,Application Maison Atlas,Application,National,National,,2021-09-01

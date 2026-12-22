@@ -1,0 +1,32 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DossierDonnees", "dim_client", "dim_produit", "dim_magasin", "dim_date", "dim_campagne", "dim_offre", "fact_commandes", "fact_lignes_commande", "fact_retours", "fact_contacts", "fact_test_reveil", "res_effets", "res_uplift_segments", "res_bilan", "res_projection", "res_qualite_donnees", "_Mesures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_client
+ref table dim_produit
+ref table dim_magasin
+ref table dim_date
+ref table dim_campagne
+ref table dim_offre
+ref table fact_commandes
+ref table fact_lignes_commande
+ref table fact_retours
+ref table fact_contacts
+ref table fact_test_reveil
+ref table res_effets
+ref table res_uplift_segments
+ref table res_bilan
+ref table res_projection
+ref table res_qualite_donnees
+ref table _Mesures
+

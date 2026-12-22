@@ -1,0 +1,58 @@
+table dim_magasin
+	lineageTag: 411f3030-1099-49bc-81a7-29de5683aa50
+
+	column magasin_id
+		dataType: int64
+		lineageTag: 50171dcc-1b09-48ca-a8e8-3ba6959fce18
+		summarizeBy: none
+		sourceColumn: magasin_id
+
+	column nom_point_vente
+		dataType: string
+		lineageTag: a739eaaa-a9c4-4e73-9faa-f583f5f748ac
+		summarizeBy: none
+		sourceColumn: nom_point_vente
+
+	column type_point_vente
+		dataType: string
+		lineageTag: 49ddfb20-65a7-4939-94fd-464dbe32b30c
+		summarizeBy: none
+		sourceColumn: type_point_vente
+
+	column ville
+		dataType: string
+		lineageTag: 5d1ffd5d-72e9-421e-b2cb-487bea973e43
+		summarizeBy: none
+		sourceColumn: ville
+
+	column region
+		dataType: string
+		lineageTag: 7b5feef4-809d-46db-a61f-9e0c306c6978
+		summarizeBy: none
+		sourceColumn: region
+
+	column surface_m2
+		dataType: double
+		lineageTag: 326483fc-e74a-4d60-91d3-2f666090dbc4
+		summarizeBy: none
+		sourceColumn: surface_m2
+
+	column date_ouverture
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 36b44326-8d40-4519-9579-b6a1dc8deaa3
+		summarizeBy: none
+		sourceColumn: date_ouverture
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_magasin = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_magasin.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"magasin_id", Int64.Type}, {"nom_point_vente", type text}, {"type_point_vente", type text}, {"ville", type text}, {"region", type text}, {"surface_m2", type number}, {"date_ouverture", type date}}, "en-US")
+				in
+				    Types
+

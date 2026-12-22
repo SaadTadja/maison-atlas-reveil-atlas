@@ -1,0 +1,129 @@
+table fact_test_reveil
+	lineageTag: 1fe5a245-2d9f-4418-9e93-a4ac58d54e24
+
+	column client_id
+		dataType: int64
+		isHidden
+		lineageTag: 2a2af2cc-9ec9-46bf-89ab-f168624302ae
+		summarizeBy: none
+		sourceColumn: client_id
+
+	column groupe_test
+		dataType: string
+		lineageTag: 368aeb18-03c9-4272-9744-5815a47fd3f3
+		summarizeBy: none
+		sourceColumn: groupe_test
+
+	column canal_contact
+		dataType: string
+		lineageTag: 1ef6e830-9e89-40c0-b34b-3aa02f5cf189
+		summarizeBy: none
+		sourceColumn: canal_contact
+
+	column delivre
+		dataType: int64
+		lineageTag: 0d45a70c-4088-4f5e-9904-2af3acbe511f
+		summarizeBy: sum
+		sourceColumn: delivre
+
+	column ouvert
+		dataType: double
+		lineageTag: b87260d4-baf2-4aa3-9aaa-37b05f3d0166
+		summarizeBy: sum
+		sourceColumn: ouvert
+
+	column clique
+		dataType: int64
+		lineageTag: dd597807-0301-4b32-8cf5-804496ae0ffc
+		summarizeBy: sum
+		sourceColumn: clique
+
+	column desabonne
+		dataType: int64
+		lineageTag: aa9edc81-71e6-4cce-aadc-842c39af69ff
+		summarizeBy: sum
+		sourceColumn: desabonne
+
+	column cout_contact_mad
+		dataType: double
+		lineageTag: bdfdfdff-07a0-4af0-927d-90879906383e
+		summarizeBy: sum
+		sourceColumn: cout_contact_mad
+
+	column achat_30j
+		dataType: int64
+		lineageTag: 17a6a379-95a5-42a5-815c-8c926700f3fe
+		summarizeBy: sum
+		sourceColumn: achat_30j
+
+	column commandes_30j
+		dataType: double
+		lineageTag: ba9c4495-4bc2-4412-a7e9-50f261443921
+		summarizeBy: sum
+		sourceColumn: commandes_30j
+
+	column ca_30j
+		dataType: double
+		lineageTag: 4627fbcf-1388-4191-ab5f-b76dca6d2e12
+		summarizeBy: sum
+		sourceColumn: ca_30j
+
+	column remise_30j
+		dataType: double
+		lineageTag: 4dbf20f3-843e-4649-8c5c-39dfb24608e6
+		summarizeBy: sum
+		sourceColumn: remise_30j
+
+	column livraison_offerte_30j
+		dataType: double
+		lineageTag: 9acca933-bcb9-4347-ad51-0342ea52c86c
+		summarizeBy: sum
+		sourceColumn: livraison_offerte_30j
+
+	column marge_ap_30j
+		dataType: double
+		lineageTag: d41cfb5f-388e-4a4d-bd97-750839a96c38
+		summarizeBy: sum
+		sourceColumn: marge_ap_30j
+
+	column retour_30j
+		dataType: double
+		lineageTag: d39ab286-8ddf-4f70-9816-b49b23ef7b84
+		summarizeBy: sum
+		sourceColumn: retour_30j
+
+	column retours_manquants
+		dataType: double
+		lineageTag: b919026d-27da-4ab7-b85a-454ee091751f
+		summarizeBy: sum
+		sourceColumn: retours_manquants
+
+	column marge_nette
+		dataType: double
+		lineageTag: 44700fc6-8976-4832-9b1d-ba18556c25b5
+		summarizeBy: sum
+		sourceColumn: marge_nette
+
+	column cible_reco
+		dataType: string
+		lineageTag: b77fd859-6fb7-4599-9209-8f6b20e14436
+		summarizeBy: none
+		sourceColumn: cible_reco
+
+	column offre_id
+		dataType: string
+		isHidden
+		lineageTag: 4d34c00a-f679-4a85-814f-6d908ade8ce1
+		summarizeBy: none
+		sourceColumn: offre_id
+
+	partition fact_test_reveil = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "fact_test_reveil.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"client_id", Int64.Type}, {"groupe_test", type text}, {"canal_contact", type text}, {"delivre", Int64.Type}, {"ouvert", type number}, {"clique", Int64.Type}, {"desabonne", Int64.Type}, {"cout_contact_mad", type number}, {"achat_30j", Int64.Type}, {"commandes_30j", type number}, {"ca_30j", type number}, {"remise_30j", type number}, {"livraison_offerte_30j", type number}, {"marge_ap_30j", type number}, {"retour_30j", type number}, {"retours_manquants", type number}, {"marge_nette", type number}, {"cible_reco", type text}, {"offre_id", type text}}, "en-US")
+				in
+				    Types
+

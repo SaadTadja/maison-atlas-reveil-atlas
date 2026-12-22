@@ -1,0 +1,64 @@
+table dim_produit
+	lineageTag: 9fa67563-21f7-4349-8874-5bbbab9b6abf
+
+	column produit_id
+		dataType: int64
+		lineageTag: f6fa5935-2ab8-43f2-9c55-2de9685c1d25
+		summarizeBy: none
+		sourceColumn: produit_id
+
+	column libelle
+		dataType: string
+		lineageTag: f32a5fdc-3a6d-4bc1-8447-b1420be6530e
+		summarizeBy: none
+		sourceColumn: libelle
+
+	column categorie
+		dataType: string
+		lineageTag: 12e6199b-5009-425c-a32a-3f53c858dd62
+		summarizeBy: none
+		sourceColumn: categorie
+
+	column sous_categorie
+		dataType: string
+		lineageTag: 2c649731-ee9a-445a-8bb0-cb1230513937
+		summarizeBy: none
+		sourceColumn: sous_categorie
+
+	column marque
+		dataType: string
+		lineageTag: 7a91779a-af94-4c88-82d1-633f2f7de39f
+		summarizeBy: none
+		sourceColumn: marque
+
+	column prix_catalogue_mad
+		dataType: double
+		lineageTag: a3249543-0612-43d0-bced-57783a4c23ce
+		summarizeBy: none
+		sourceColumn: prix_catalogue_mad
+
+	column cout_unitaire_mad
+		dataType: double
+		lineageTag: fa0227a3-f867-45bd-a4c9-0136b2aeba45
+		summarizeBy: none
+		sourceColumn: cout_unitaire_mad
+
+	column date_lancement
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 72c499bc-ac4f-4f92-89fe-8fa877e85614
+		summarizeBy: none
+		sourceColumn: date_lancement
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_produit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "dim_produit.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"produit_id", Int64.Type}, {"libelle", type text}, {"categorie", type text}, {"sous_categorie", type text}, {"marque", type text}, {"prix_catalogue_mad", type number}, {"cout_unitaire_mad", type number}, {"date_lancement", type date}}, "en-US")
+				in
+				    Types
+

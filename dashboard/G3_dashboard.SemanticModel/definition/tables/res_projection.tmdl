@@ -1,0 +1,82 @@
+table res_projection
+	lineageTag: f860b693-a47d-4db0-9a61-c768cfea73b0
+
+	column Scénario
+		dataType: string
+		lineageTag: 964011cf-79fd-42ee-9d48-e8b44d118c27
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column 'Clients contactés'
+		dataType: double
+		formatString: #,0
+		lineageTag: 2c564f94-0fe9-44b7-948d-208e5a57a043
+		summarizeBy: none
+		sourceColumn: clients
+
+	column 'Gain / client'
+		dataType: double
+		formatString: #,0
+		lineageTag: f023b72a-e33d-4ec2-92dd-fca7b4e797ad
+		summarizeBy: none
+		sourceColumn: gain_par_client
+
+	column 'IC bas / client'
+		dataType: double
+		formatString: #,0
+		lineageTag: c339951a-7aa9-4cb1-9e8c-548e0141477e
+		summarizeBy: none
+		sourceColumn: ic_bas
+
+	column 'IC haut / client'
+		dataType: double
+		formatString: #,0
+		lineageTag: a517221d-5b82-4ecf-8069-4e607e4a582c
+		summarizeBy: none
+		sourceColumn: ic_haut
+
+	column 'Marge incrémentale'
+		dataType: double
+		formatString: #,0
+		lineageTag: 2b4c0ec3-4c14-471a-899f-c94b4c8da3eb
+		summarizeBy: none
+		sourceColumn: marge_incrementale
+
+	column 'Fourchette basse'
+		dataType: double
+		formatString: #,0
+		lineageTag: d510c8b4-d252-455d-87bc-a6e303d2476f
+		summarizeBy: none
+		sourceColumn: fourchette_basse
+
+	column 'Fourchette haute'
+		dataType: double
+		formatString: #,0
+		lineageTag: 1726427b-ca46-4cbf-a68e-27530d32e379
+		summarizeBy: none
+		sourceColumn: fourchette_haute
+
+	column Création
+		dataType: double
+		formatString: #,0
+		lineageTag: d0fc7269-ad7b-48db-8550-6be6b5194121
+		summarizeBy: none
+		sourceColumn: creation
+
+	column 'Gain net'
+		dataType: double
+		formatString: #,0
+		lineageTag: c2e17397-0cdb-4862-8cb4-9464950d5673
+		summarizeBy: none
+		sourceColumn: gain_net
+
+	partition res_projection = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "res_projection.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"scenario", type text}, {"clients", type number}, {"gain_par_client", type number}, {"ic_bas", type number}, {"ic_haut", type number}, {"marge_incrementale", type number}, {"fourchette_basse", type number}, {"fourchette_haute", type number}, {"creation", type number}, {"gain_net", type number}}, "en-US")
+				in
+				    Types
+

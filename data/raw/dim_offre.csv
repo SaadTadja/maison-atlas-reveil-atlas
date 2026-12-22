@@ -1,0 +1,7 @@
+offre_id,campagne_id,nom_offre,description,code_promo,remise_pct,livraison_offerte
+C0R-N,C0R,Newsletter,"Sélection Ramadan, sans réduction",,0,0
+C0E-N,C0E,Newsletter,Annonce des soldes d'été,,0,0
+C1-A,C1,Offre A : remise 20 %,"« Vous nous manquez » : 20 % sur toute la commande, 30 jours, code REVEIL20",REVEIL20,20,0
+C1-B,C1,Offre B : livraison offerte + sélection,"Livraison offerte sans minimum + sélection personnalisée, 30 jours, code LIVRAISON0",LIVRAISON0,0,1
+C1-T,C1,Témoin,Aucun message envoyé,,0,0
+C2-L,C2,Look Complet,"15 % sur la commande dès 3 articles + recommandations de looks, code LOOK15 (automatique en caisse)",LOOK15,15,0

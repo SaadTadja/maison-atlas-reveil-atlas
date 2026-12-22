@@ -1,0 +1,5 @@
+campagne_id,nom_campagne,objectif,cible,date_lancement,date_fin,fenetre_mesure_jours,dispositif_mesure,canaux,budget_creation_mad
+C0R,Newsletter Ramadan 2026,Information et animation,Tous les clients inscrits à l'email,2026-02-20,2026-03-19,,Aucun (pas de témoin),Email,18000
+C0E,Newsletter Soldes d'été 2026,Information et animation,Tous les clients inscrits à l'email,2026-07-01,2026-08-04,,Aucun (pas de témoin),Email,15000
+C1,Réveil Atlas,Faire revenir les clients endormis (aucun achat depuis 120 jours ou plus),"Clients sans achat depuis au moins 120 jours au 07/09/2026, joignables par email ou SMS (tout le Maroc)",2026-09-08,2026-10-07,30.0,"Test A/B tiré au hasard : 40 % offre A, 40 % offre B, 20 % témoin sans message","Email, sinon SMS",25000
+C2,Look Complet,Augmenter le panier moyen des clients actifs,Tous les clients actifs (achat dans les 120 derniers jours au 07/09/2026) des régions Casablanca-Settat et Rabat-Salé-Kénitra,2026-09-08,2026-10-05,28.0,Pilote régional : pas de témoin tiré au hasard. Les autres régions ne reçoivent rien.,"Email, notification application, affichage en magasin (régions pilotes)",60000

@@ -1,0 +1,15 @@
+# Tables nettoyées : régénérées par le notebook
+dashboard/donnees/
+
+# Cache local Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/
+
+# Fichiers intermédiaires des scripts
+build/
+src/pptx/node_modules/
+src/pptx/package-lock.json
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
